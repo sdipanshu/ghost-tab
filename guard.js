@@ -116,13 +116,32 @@
   }
   function scan() {
     if (!active || !document.body) return;
-    // textContent includes text hidden from people (a common way to hide instructions for agents).
-    const text = document.body.textContent.replace(/\s+/g, " ");
+    // Every text node, including text hidden from people (a common way to hide instructions for
+    // agents). Each node is checked on its own so the warning quotes the instruction itself, not
+    // neighbouring text; the joined text catches instructions split across elements.
+    const parts = [];
+    const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+      acceptNode: (n) => /^(SCRIPT|STYLE|NOSCRIPT|TEMPLATE)$/.test(n.parentNode?.nodeName) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT,
+    });
+    for (let n; (n = walk.nextNode()); ) { const t = n.nodeValue.replace(/\s+/g, " ").trim(); if (t) parts.push(t); }
+    const found = new Map(); // snippet -> true, so one injection gives one warning however many patterns it trips
     for (const re of patterns) {
-      const m = re.exec(text);
-      if (!m) continue;
-      const start = Math.max(0, text.lastIndexOf(".", m.index) + 1, m.index - 60);
-      const snippet = clip(text.slice(start, m.index + m[0].length + 100), 200);
+      let hit = null;
+      for (const t of parts) { const m = re.exec(t); if (m) { hit = [t, m]; break; } }
+      if (!hit) { const all = parts.join(" "); const m = re.exec(all); if (m) hit = [all, m]; }
+      if (!hit) continue;
+      const [t, m] = hit;
+      let snippet;
+      if (t.length <= 220) snippet = t;
+      else { // the sentence the match is in, at most ~200 characters
+        const before = t.slice(0, m.index);
+        const cut = Math.max(before.lastIndexOf(". "), before.lastIndexOf("! "), before.lastIndexOf("? "));
+        const start = Math.max(cut >= 0 ? cut + 2 : 0, m.index - 80);
+        snippet = (start > 0 ? "…" : "") + clip(t.slice(start), 200);
+      }
+      found.set(snippet, true);
+    }
+    for (const snippet of found.keys()) {
       if (seen.has(snippet)) continue;
       seen.add(snippet);
       warn(snippet);

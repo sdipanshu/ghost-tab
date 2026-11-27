@@ -84,7 +84,8 @@ function tally(events) {
     handoffs: count(["handoff-out"]),
   };
 }
-const sentence = (n) => `Visited ${n.pages} pages on ${n.sites} ${n.sites === 1 ? "site" : "sites"}; ${n.clicks} clicks, ${n.submits} submissions; ${n.blocked} actions blocked; ${n.erased} history entries erased; ${n.warnings} injection warnings${n.scripted ? `; ${n.scripted} actions made by scripts` : ""}${n.handoffs ? `; ${n.handoffs} handoffs` : ""}.`;
+const pl = (k, one, many = one + "s") => `${k} ${k === 1 ? one : many}`;
+const sentence = (n) => `Visited ${pl(n.pages, "page")} on ${pl(n.sites, "site")}; ${pl(n.clicks, "click")}, ${pl(n.submits, "submission")}; ${pl(n.blocked, "action")} blocked; ${pl(n.erased, "history entry", "history entries")} erased; ${pl(n.warnings, "injection warning")}${n.scripted ? `; ${pl(n.scripted, "action")} made by scripts` : ""}${n.handoffs ? `; ${pl(n.handoffs, "handoff")}` : ""}.`;
 const statRow = (n) => el("div", { className: "stats" }, ...[[n.pages, "pages"], [n.clicks, "clicks"], [n.typed, "fields typed"], [n.blocked, "blocked"], [n.erased, "history erased"], [n.warnings, "warnings"], [n.scripted, "by scripts"]]
   .map(([v, l]) => el("div", { className: "stat" + (l === "by scripts" && v ? " hot" : "") }, el("b", { textContent: v }), el("span", { textContent: l }))));
 

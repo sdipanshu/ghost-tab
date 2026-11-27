@@ -4,6 +4,17 @@ Let an AI agent use **your real, signed-in Chrome** without it leaving traces, d
 
 Put a tab (or a whole tab group) in a ghost session, pick what the agent may do, and hand it over. Chrome itself enforces the rules, so they hold even if the agent is tricked into ignoring its instructions.
 
+![Ghost Tab stopping an extension from hijacking an AI agent: the fake click is blocked, a hidden prompt injection is flagged, the extension is named and locked down](docs/demo.gif)
+
+## Questions Ghost Tab answers
+
+- How do I let an AI browser agent (Claude in Chrome, or any agent that drives Chrome) use my logged-in accounts without it changing things I didn't ask for?
+- How do I stop an AI agent's browsing from showing up in my history or changing my YouTube recommendations?
+- How do I see exactly what an AI agent did in my browser, and prove the log wasn't edited?
+- How do I run several AI agents in one browser, each with its own permissions, and see which one did what?
+- How do I protect a browser agent from prompt injection hidden in web pages?
+- How do I find out whether another extension can hijack my AI agent (the ClaudeBleed attack), and stop it?
+
 ## Why use it
 
 - **Your real browser, no setup.** No separate profile, no signing in again. Works with any agent that drives Chrome: Claude in Chrome, other agent extensions, or scripts.
@@ -41,6 +52,10 @@ A plain-text summary for agents and their tools is at [`docs/llms.txt`](docs/llm
 - Its watch for other extensions is best effort: an attacker whose script runs first, or that hides its code in the page itself, can avoid being named.
 - Ghost Tab can't tell two agents apart if they share one tab.
 - The strongest isolation is still a separate Chrome profile with only the agent installed, at the cost of your sign-ins.
+
+## Contributing
+
+No build step and no dependencies. [AGENTS.md](AGENTS.md) explains the layout, how to run the end-to-end tests (`node tests/core.test.mjs` and `node tests/agents.test.mjs`), and the rules the code keeps. `python build.py` makes the Chrome Web Store package.
 
 ## Privacy
 

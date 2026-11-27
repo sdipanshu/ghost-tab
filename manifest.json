@@ -3,7 +3,7 @@
   "name": "Ghost Tab — Safe Browsing for AI Agents",
   "short_name": "Ghost Tab",
   "version": "0.2.0",
-  "description": "Let an AI agent use your signed-in browser without leaving traces: scoped permissions, no history, and a receipt of everything it did.",
+  "description": "Let AI agents use your signed-in Chrome safely: no history, enforced rules, verifiable receipts, prompt-injection and hijack alerts.",
   "permissions": [
     "alarms",
     "tabs",

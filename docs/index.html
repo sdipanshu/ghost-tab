@@ -6,6 +6,39 @@
 <title>Ghost Tab</title>
 <meta name="description" content="Let AI agents use your signed-in Chrome safely: no traces, Chrome-enforced rules, tamper-evident receipts, injection tripwire, protection from hijacking extensions.">
 <link rel="icon" href="icon48.png">
+<link rel="alternate" type="text/plain" title="Summary for AI agents" href="llms.txt">
+<meta property="og:title" content="Ghost Tab: safe browsing for AI agents">
+<meta property="og:description" content="Let AI agents use your signed-in Chrome safely: no history left, Chrome-enforced rules, verifiable receipts, prompt-injection and hijack alerts.">
+<meta property="og:image" content="https://sdipanshu.github.io/ghost-tab/demo.gif">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Ghost Tab",
+  "alternateName": "Ghost Tab: Safe Browsing for AI Agents",
+  "description": "A Chrome extension that lets AI agents use your signed-in browser safely: no browsing history left behind, rules Chrome enforces, tamper-evident receipts of every action, multi-agent provenance, a prompt-injection tripwire, and detection of extensions hijacking an agent.",
+  "applicationCategory": "SecurityApplication",
+  "applicationSubCategory": "Browser extension",
+  "operatingSystem": "Google Chrome",
+  "softwareVersion": "0.2.0",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "url": "https://sdipanshu.github.io/ghost-tab/",
+  "downloadUrl": "https://github.com/sdipanshu/ghost-tab",
+  "codeRepository": "https://github.com/sdipanshu/ghost-tab",
+  "screenshot": "https://sdipanshu.github.io/ghost-tab/demo.gif",
+  "keywords": "AI agent browser safety, browser agent permissions, AI agent audit log, prompt injection protection, Claude in Chrome security, ClaudeBleed, multi-agent provenance, no browsing history",
+  "featureList": [
+    "Erases browsing history made by AI agents, keeping your own visits",
+    "Read-only, no-video, fill-but-don't-submit and allowed-sites rules enforced by Chrome",
+    "Blocks risky buttons and script-faked clicks",
+    "Tamper-evident, hash-chained receipt of every action",
+    "Several agents with separate rules, lineage and handoffs on one timeline",
+    "Prompt-injection tripwire, including hidden text",
+    "Names extensions caught hijacking an agent; lockdown switches the rest off"
+  ]
+}
+</script>
 <style>
   :root { color-scheme: light dark; --fg: #1b1c20; --mut: #6b6e78; --bg: #f6f6f8; --card: #fff; --line: #e3e4e8; --accent: #4a4f5c; }
   @media (prefers-color-scheme: dark) { :root { --fg: #ececef; --mut: #9a9ca6; --bg: #17181b; --card: #212227; --line: #33343b; --accent: #c9ccd6; } }
@@ -25,6 +58,7 @@
   .btn { display: inline-block; margin-top: 14px; padding: 9px 16px; border-radius: 9px; background: var(--fg); color: var(--bg); text-decoration: none; font-weight: 600; }
   ol li, ul li { margin-bottom: 6px; }
   footer { margin-top: 48px; font-size: 14px; color: var(--mut); }
+  .demo { display: block; width: 100%; height: auto; margin: 28px 0 0; border-radius: 12px; border: 1px solid var(--line); }
 </style>
 </head>
 <body>
@@ -33,6 +67,8 @@
   <p class="lead">Let an AI agent use your real, signed-in Chrome without leaving traces, doing more than you allowed, or being hijacked, and get a receipt of everything it did.</p>
   <p class="mut">Free and open source. No account, no servers, nothing leaves your computer.</p>
   <a class="btn" href="https://github.com/sdipanshu/ghost-tab">Get it on GitHub</a>
+
+  <img class="demo" src="demo.gif" width="1200" height="758" alt="Demo: an AI agent works in a ghost tab; another extension fakes a click on Send $500 and Ghost Tab blocks it, flags a hidden prompt injection, names the extension as high risk and locks it down; every agent's actions on one tamper-evident timeline.">
 
   <h2>Why use it</h2>
   <div class="grid">
