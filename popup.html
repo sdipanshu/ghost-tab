@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ghost Tab</title>
+<link rel="stylesheet" href="ui.css">
+<style>
+  body { width: 340px; padding: 14px; }
+  #ghost[hidden], #plain[hidden], #groupBtn[hidden], #extWarn[hidden] { display: none; }
+  .warnbox { display: block; margin: 8px 0 4px; padding: 8px 10px; border-radius: 8px; font-size: 12.5px; font-weight: 600; text-decoration: none; color: var(--bad); border: 1px solid var(--bad); background: color-mix(in srgb, var(--bad) 10%, transparent); }
+</style>
+</head>
+<body>
+  <header class="row" style="justify-content: space-between; align-items: center;">
+    <h1><img src="icons/icon32.png" width="20" height="20" alt="">Ghost Tab</h1>
+    <a href="receipt.html" target="_blank" class="small mut" id="receipts">Receipts</a>
+  </header>
+
+  <a id="extWarn" class="warnbox" href="receipt.html?check" target="_blank" hidden></a>
+
+  <!-- This tab is a ghost -->
+  <section id="ghost" hidden>
+    <p class="small mut" id="ghostWhat"></p>
+    <div class="stats" id="stats"></div>
+    <div class="row" style="margin-top: 12px;">
+      <button class="primary" id="openReceipt">Open receipt</button>
+      <button id="release">Release this tab</button>
+      <button class="danger" id="end">End session</button>
+    </div>
+  </section>
+
+  <!-- This tab is a normal tab -->
+  <section id="plain" hidden>
+    <p class="small mut">A ghost tab keeps your sign-ins, but leaves no history, follows the rules you pick, and keeps a receipt of everything done in it. Use it for an AI agent.</p>
+    <h2>Agent name</h2>
+    <input type="text" id="agentName" maxlength="40" placeholder="e.g. Researcher (defaults to the tab group's name)">
+    <h2>Rules</h2>
+    <div class="stack" id="presets" role="radiogroup" aria-label="Rules"></div>
+    <h2>Only these sites (optional)</h2>
+    <input type="text" id="sites" placeholder="e.g. youtube.com, wikipedia.org">
+    <div class="row" style="margin-top: 14px;">
+      <button class="primary" id="ghostThis">Ghost this tab</button>
+      <button id="groupBtn">Ghost this tab group</button>
+      <button id="newTab">New ghost tab</button>
+    </div>
+  </section>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

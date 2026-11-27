@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "Ghost Tab — Safe Browsing for AI Agents",
+  "short_name": "Ghost Tab",
+  "version": "0.2.0",
+  "description": "Let an AI agent use your signed-in browser without leaving traces: scoped permissions, no history, and a receipt of everything it did.",
+  "permissions": [
+    "alarms",
+    "tabs",
+    "tabGroups",
+    "history",
+    "webNavigation",
+    "declarativeNetRequest",
+    "declarativeNetRequestFeedback",
+    "storage",
+    "scripting",
+    "unlimitedStorage"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "minimum_chrome_version": "120",
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Ghost Tab"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "optional_permissions": [
+    "management"
+  ]
+}

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ghost Tab Privacy Policy</title>
+<style>
+  :root { color-scheme: light dark; --fg: #1b1c20; --mut: #6b6e78; --bg: #f6f6f8; --accent: #4a4f5c; }
+  @media (prefers-color-scheme: dark) { :root { --fg: #ececef; --mut: #9a9ca6; --bg: #17181b; --accent: #c9ccd6; } }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 680px; margin: 0 auto; padding: 48px 16px 64px; }
+  h1 { font-size: 30px; line-height: 1.2; margin: 0 0 4px; }
+  h2 { font-size: 19px; margin: 32px 0 6px; }
+  .date { color: var(--mut); margin: 0 0 28px; }
+  a { color: var(--accent); }
+  li { margin-bottom: 6px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Ghost Tab Privacy Policy</h1>
+  <p class="date">Last updated: 27 November 2026</p>
+
+  <p>Ghost Tab is a browser extension that lets AI agents use your browser safely. It does not collect, sell or share any personal data. It has no servers, needs no account, and makes no network requests of its own. Ghost Tab's developer never receives anything from it.</p>
+
+  <h2>What Ghost Tab stores, on your computer only</h2>
+  <ul>
+    <li><b>Receipts</b> of ghost sessions: the pages visited in ghost tabs, the labels of buttons and links clicked, which form fields were typed into and how many characters (never the text itself), blocked actions, history erasures, and short snippets of page text flagged as trying to instruct AI agents.</li>
+    <li><b>Session details:</b> the agent names you give, the rules you chose, and when sessions started and ended.</li>
+    <li><b>Other extensions seen acting through agent pages:</b> their extension ID, what kind of action it was (a message to an extension or a scripted click), the website, and a button label. Never message contents.</li>
+    <li><b>Lockdown state:</b> which extensions Ghost Tab switched off, so it can switch them back on.</li>
+  </ul>
+  <p>All of this is kept in Chrome's built-in extension storage on your computer. You can delete any finished receipt from the receipts page, and removing Ghost Tab deletes everything it stored.</p>
+
+  <h2>Your browsing history</h2>
+  <p>Ghost Tab deletes the history entries created by ghost tabs. It only deletes visits made while a tab was a ghost; your own earlier visits to the same pages are kept. It doesn't read or change any other history.</p>
+
+  <h2>Why it needs its permissions</h2>
+  <ul>
+    <li><b>Access to all sites</b> and <b>scripting:</b> to apply the rules inside ghost tabs (blocking risky clicks and form submissions, recording what happens, warning about injected instructions), and to watch for other extensions acting through AI agents' own sites (claude.ai, chatgpt.com, gemini.google.com).</li>
+    <li><b>Blocking network requests</b> (declarativeNetRequest): Chrome enforces read-only mode, site limits, no-video mode and the blocking of activity reports, only in ghost tabs. Ghost Tab can see which of its own rules blocked something, not the contents of any request.</li>
+    <li><b>History:</b> to erase the visits ghost tabs make.</li>
+    <li><b>Tabs, tab groups and navigation events:</b> to know which tabs are ghosts, which agent each belongs to, and which tab opened which.</li>
+    <li><b>Storage</b> and <b>alarms:</b> to keep receipts and settings, and to collect blocked requests regularly.</li>
+    <li><b>Manage your extensions</b> (optional, asked for only when you click "Check other extensions"): to list your other extensions and their permissions, and to switch them off during a lockdown and back on afterwards.</li>
+  </ul>
+
+  <h2>Changes</h2>
+  <p>If this policy changes, the new version will be posted on this page with a new date.</p>
+
+  <h2>Contact</h2>
+  <p>Questions? Open an issue at <a href="https://github.com/sdipanshu/ghost-tab/issues">github.com/sdipanshu/ghost-tab</a>.</p>
+</main>
+</body>
+</html>

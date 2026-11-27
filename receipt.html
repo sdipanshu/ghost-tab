@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ghost Tab receipts</title>
+<link rel="stylesheet" href="ui.css">
+<style>
+  body { min-height: 100vh; }
+  .wrap { display: grid; grid-template-columns: 260px 1fr; gap: 20px; max-width: 1100px; margin: 0 auto; padding: 24px 16px 48px; }
+  @media (max-width: 760px) { .wrap { grid-template-columns: 1fr; } }
+  .list button { display: block; width: 100%; text-align: left; margin-bottom: 6px; }
+  .list button.on { border-color: var(--fg); }
+  .list small { display: block; color: var(--mut); }
+  .summary { font-size: 15px; margin: 6px 0 14px; }
+  .stats { grid-template-columns: repeat(7, 1fr); }
+  @media (max-width: 760px) { .stats { grid-template-columns: repeat(4, 1fr); } }
+  .stat.hot b { color: var(--bad); }
+  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; vertical-align: 1px; }
+  .chip { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 99px; white-space: nowrap; color: var(--c); background: color-mix(in srgb, var(--c) 16%, transparent); border: 1px solid color-mix(in srgb, var(--c) 45%, transparent); }
+  td.a { width: 1%; }
+  .agents { display: grid; gap: 6px; margin: 12px 0; }
+  .agent { display: flex; gap: 10px; align-items: baseline; text-align: left; }
+  tr.scripted td.d { color: var(--bad); }
+  .k-hand { color: var(--fg); font-weight: 600; }
+  .good { color: var(--good); } .bad { color: var(--bad); font-weight: 600; }
+  #verifyOut { display: block; margin-top: 4px; }
+  .ext { margin-top: 28px; }
+  .exts { list-style: none; margin: 8px 0; padding: 0; font-size: 13px; }
+  .exts > li { margin-bottom: 10px; padding: 6px 8px; border-left: 3px solid var(--line); border-radius: 4px; }
+  .exts > li.lvl-high { border-left-color: var(--bad); background: color-mix(in srgb, var(--bad) 9%, transparent); }
+  .exts > li.lvl-medium { border-left-color: var(--warn); }
+  .lvl { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--mut); }
+  .lvl-high .lvl { color: var(--bad); } .lvl-medium .lvl { color: var(--warn); }
+  .why { margin: 4px 0 0; padding-left: 22px; font-size: 12px; color: var(--mut); }
+  .why .w-high { color: var(--bad); font-weight: 600; }
+  .exts label { display: flex; gap: 6px; align-items: baseline; flex-wrap: wrap; }
+  .exts > li > .small { padding-left: 22px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 13px; }
+  td { padding: 7px 8px; border-top: 1px solid var(--line); vertical-align: top; }
+  td.t { white-space: nowrap; color: var(--mut); font-variant-numeric: tabular-nums; width: 1%; }
+  td.k { white-space: nowrap; width: 1%; }
+  td.d { word-break: break-word; }
+  .k-blocked { color: var(--bad); font-weight: 600; }
+  .k-warn { color: var(--warn); font-weight: 600; }
+  .k-erased { color: var(--good); }
+  .empty { padding: 40px 0; text-align: center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <aside>
+    <h1 style="margin-bottom: 12px;"><img src="icons/icon32.png" width="22" height="22" alt="">Receipts</h1>
+    <div class="list" id="list"></div>
+    <section class="ext">
+      <h2>Other extensions</h2>
+      <p class="small mut">Another extension can run scripts on your agents' pages and act as them (the "ClaudeBleed" problem).</p>
+      <button id="extCheck">Check other extensions</button>
+      <div id="extOut"></div>
+    </section>
+  </aside>
+  <main id="main"><p class="mut empty">No ghost sessions yet. Open the Ghost Tab popup to start one.</p></main>
+</div>
+<script type="module" src="receipt.js"></script>
+</body>
+</html>
